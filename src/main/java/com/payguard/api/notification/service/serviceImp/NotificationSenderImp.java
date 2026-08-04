@@ -1,6 +1,6 @@
-package com.payguard.api.service.serviceImp;
+package com.payguard.api.notification.service.serviceImp;
 
-import com.payguard.api.service.NotificationSender;
+import com.payguard.api.notification.service.NotificationSender;
 import com.twilio.Twilio;
 import com.twilio.rest.api.v2010.account.Message;
 import com.twilio.type.PhoneNumber;
@@ -25,7 +25,7 @@ public class NotificationSenderImp implements NotificationSender {
     private String twilioToken;
 
     @Value("${twilio.phone-number}")
-    private String twilioFromPhone;
+    private String twilioPhoneNumber;
 
     @Value("${spring.datasource.username}")
     private String mailFrom;
@@ -37,13 +37,18 @@ public class NotificationSenderImp implements NotificationSender {
     }
 
     @Override
-    public void sendSms(String toPhoneNumber, String text) {
+    public String sendSms(String toPhoneNumber, String messageBody) {
         try {
-            Message message = Message.creator(new PhoneNumber(toPhoneNumber), new PhoneNumber(twilioFromPhone), text).create();
-            System.out.println("Real SMS dispatched successfully. SID: " + message.getSid());
+            Message message = Message.creator(
+                    new PhoneNumber(toPhoneNumber),   // To
+                    new PhoneNumber(twilioPhoneNumber), // From
+                    messageBody                         // Message body
+            ).create();
+            System.out.println("SMS Sent Successfully! Message SID: " + message.getSid() +" : "+ messageBody);
         } catch (Exception e) {
-            System.err.println("Failed to send real SMS via Twilio: " + e.getMessage());
+            System.err.println("Failed to send SMS : " + e.getMessage());
         }
+        return toPhoneNumber;
     }
 
     @Override
@@ -60,4 +65,4 @@ public class NotificationSenderImp implements NotificationSender {
             System.err.println("Failed to send real Email via SMTP: " + e.getMessage());
         }
     }
-    }
+}

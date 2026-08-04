@@ -1,6 +1,6 @@
-package com.payguard.api.service;
+package com.payguard.api.notification.service;
 
 public interface NotificationSender {
-    void sendSms(String toPhoneNumber, String message);
+    String sendSms(String toPhoneNumber, String message);
     void sendEmail(String toEmail, String subject, String body);
 }

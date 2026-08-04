@@ -15,6 +15,11 @@ public class TransactionLedger {
     private Long id;
 
     private String stripePaymentIntentId;
+    
+    // Razorpay Fields
+    private String razorpayOrderId;
+    private String razorpayPaymentId;
+    
     private String merchantId;
     private String userId;
     private BigDecimal amount;

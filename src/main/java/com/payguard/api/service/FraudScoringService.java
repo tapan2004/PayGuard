@@ -1,7 +1,7 @@
 package com.payguard.api.service;
 
-import com.payguard.api.dto.requet.FraudScoreRequest;
-import com.payguard.api.dto.response.FraudScoreResponse;
+import com.payguard.api.payment.dto.request.FraudScoreRequest;
+import com.payguard.api.payment.dto.response.FraudScoreResponse;
 
 public interface FraudScoringService {
     /**
@@ -13,5 +13,5 @@ public interface FraudScoringService {
      * @return the fraud score response containing decision and risk score
      */
 
-    FraudScoreResponse evaluateTransaction(FraudScoreRequest request);
+    public FraudScoreResponse evaluateTransaction(FraudScoreRequest request);
 }

@@ -10,7 +10,8 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @NoArgsConstructor
 public class FraudScoreResponse {
-    private boolean flagged;
-    private BigDecimal riskScore;
-    private String decision; // APPROVED, FLAGGED, BLOCKED
+    private String orderId;       // Razorpay Order ID (e.g. order_DBs41a)
+    private BigDecimal amount;    // In Rupees
+    private String currency;
+    private String razorpayKeyId; // Frontend needs this key to load the SDK
 }

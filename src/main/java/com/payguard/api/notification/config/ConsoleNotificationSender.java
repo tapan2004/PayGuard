@@ -1,6 +1,6 @@
-package com.payguard.api.config;
+package com.payguard.api.notification.config;
 
-import com.payguard.api.service.NotificationSender;
+import com.payguard.api.notification.service.NotificationSender;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
@@ -8,9 +8,10 @@ import org.springframework.stereotype.Component;
 @Profile("!prod")
 public class ConsoleNotificationSender implements NotificationSender {
     @Override
-    public void sendSms(String toPhoneNumber, String message) {
+    public String sendSms(String toPhoneNumber, String message) {
         System.out.println("\n[SIMULATED SMS SENT TO " + toPhoneNumber + "]:");
         System.out.println(message + "\n");
+        return toPhoneNumber;
     }
 
     @Override
